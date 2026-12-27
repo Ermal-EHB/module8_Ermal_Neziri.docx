@@ -1,18 +1,80 @@
-:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172033; background: #f5f7fb; }
-body { margin: 0; }
-nav { display: flex; gap: 1.25rem; padding: 1rem max(1rem, calc((100% - 60rem)/2)); background: #14213d; }
-nav a { color: white; text-decoration: none; }
-main { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
-table { width: 100%; border-collapse: collapse; background: white; }
-th, td { padding: .65rem; border: 1px solid #d5dbe5; text-align: left; }
-th { background: #e8eef8; }
-tr.groen { background: #e4f6e8; }
-tr.rood { background: #fde9e7; }
-.winnaar { font-weight: 700; }
-form { display: flex; gap: .5rem; align-items: center; margin: 1rem 0; }
-input[type="search"] { padding: .5rem; }
-fieldset { margin: 1rem 0; border: 1px solid #c9d2e0; background: white; }
-fieldset label { display: block; padding: .25rem 0; }
-button { padding: .55rem .9rem; }
-footer { margin-top: 3rem; padding: 1rem; text-align: center; color: #46536b; }
-
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17243b;
+  background: #f3f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --navy: #102947;
+  --blue: #1768ac;
+  --gold: #f5c451;
+  --line: #d7e1ed;
+}
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at 90% 8%, #e1efff 0, transparent 26rem), #f3f6fb;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .8rem max(1.25rem, calc((100% - 68rem) / 2));
+  background: var(--navy);
+  box-shadow: 0 3px 14px #10294722;
+}
+nav::before {
+  content: "✦ QUIZCLUB";
+  margin-right: auto;
+  color: var(--gold);
+  font-size: .82rem;
+  font-weight: 850;
+  letter-spacing: .11em;
+}
+nav a {
+  padding: .62rem .85rem;
+  border-radius: .55rem;
+  color: #f4f8ff;
+  font-size: .93rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+nav a:hover, nav a:focus-visible { background: #ffffff20; outline: 2px solid var(--gold); outline-offset: 2px; }
+main {
+  width: min(68rem, calc(100% - 2rem));
+  margin: 2.5rem auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid #e4eaf2;
+  border-radius: 1.15rem;
+  background: #fff;
+  box-shadow: 0 16px 42px #233c5a12;
+}
+h1 { margin: 0 0 1.25rem; color: var(--navy); font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.035em; }
+main > p { color: #53647b; line-height: 1.65; }
+table { width: 100%; overflow: hidden; border: 1px solid var(--line); border-collapse: separate; border-spacing: 0; border-radius: .75rem; background: white; }
+th, td { padding: .82rem 1rem; border-bottom: 1px solid var(--line); text-align: left; }
+th { background: #eaf2fb; color: #173c64; font-size: .83rem; letter-spacing: .035em; text-transform: uppercase; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #f7faff; }
+tr.groen { background: #ebf8ef; }
+tr.rood { background: #fff1ef; }
+.winnaar { margin-top: 1.35rem; padding: 1rem 1.15rem; border: 1px solid #f1d580; border-radius: .7rem; background: #fff8df; color: #573d00; font-weight: 750; }
+form { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; margin: 1rem 0 1.3rem; }
+input[type="search"] { min-width: min(20rem, 100%); padding: .72rem .85rem; border: 1px solid #aebed0; border-radius: .55rem; font: inherit; }
+input[type="search"]:focus-visible, input[type="radio"]:focus-visible { outline: 3px solid #78b9f1; outline-offset: 2px; }
+button { padding: .72rem 1rem; border: 0; border-radius: .55rem; background: var(--blue); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+button:hover { background: #10558e; }
+fieldset { margin: 1rem 0; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: .75rem; background: #f9fbfe; }
+legend { padding: 0 .35rem; color: var(--navy); font-weight: 750; }
+fieldset label { display: block; padding: .44rem .3rem; color: #344860; }
+fieldset input { accent-color: var(--blue); }
+#resultaat { min-height: 1.7em; color: #125f3a; font-weight: 800; }
+footer { width: min(68rem, calc(100% - 2rem)); margin: 0 auto; padding: .75rem 1rem 2rem; color: #5b6d84; font-size: .86rem; text-align: center; }
+@media (max-width: 38rem) {
+  nav { flex-wrap: wrap; gap: .2rem; }
+  nav::before { width: 100%; padding: 0 .85rem .35rem; }
+  nav a { padding: .52rem .7rem; font-size: .87rem; }
+  main { width: min(100% - 1rem, 68rem); margin: 1rem auto; padding: 1rem; }
+  th, td { padding: .62rem .5rem; font-size: .88rem; }
+}
